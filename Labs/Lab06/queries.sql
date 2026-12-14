@@ -10,6 +10,8 @@ JOIN latest_scientific_qc AS q USING(attempt_id)
 WHERE a.status='succeeded' AND q.outcome='rejected'
 ORDER BY q.assessment_id;
 
+-- Separates technical execution from scientific usability.
+
 -- Named outputs from each producing attempt; no column per optical index.
 SELECT a.request_id, a.attempt_id,
        json_extract(r.normalized_json,'$.product.name') AS product,
@@ -19,6 +21,8 @@ JOIN processing_requests AS r USING(request_id)
 JOIN processing_outputs AS o USING(attempt_id)
 ORDER BY a.started_at, o.role;
 
+--Demonstrates a normalized, role-based output schema rather than hardcoding product-specific columns.
+
 -- Earlier and later scientific conclusions remain available.
 SELECT attempt_id, assessment_id, assessed_at, policy_version, outcome,
        json_extract(policy_json,'$.minimum_valid_fraction') AS minimum_valid_fraction,
@@ -26,12 +30,16 @@ SELECT attempt_id, assessment_id, assessed_at, policy_version, outcome,
 FROM scientific_qc_assessments
 ORDER BY attempt_id, assessment_id;
 
+-- Preserves an immutable audit trail of re-evaluations over time.
+
 -- Current stored location checks. Compare checked_at with the time you need.
 -- Running the Version 1 coordinator refreshes the locations it inspects.
 SELECT artifact_id, local_path, status, checked_at
 FROM processing_artifact_locations
 WHERE status<>'available'
 ORDER BY checked_at DESC;
+
+-- No results
 
 -- Expected work with no execution attempt, including unattached planned requests.
 SELECT m.batch_id, m.member_id, m.planned_request_id
@@ -41,10 +49,14 @@ WHERE NOT EXISTS (
 )
 ORDER BY m.batch_id,m.member_id;
 
+-- No results
+
 -- Unresolved executions: timestamps alone do not establish whether a process ended.
 SELECT attempt_id, request_id, stage, started_at, log_path
 FROM processing_attempts
 WHERE status='running';
+
+-- No results
 
 -- MNDWI area is explicitly restricted to observed pixels.
 SELECT attempt_id,
@@ -53,5 +65,7 @@ SELECT attempt_id,
        json_extract(receipt_json,'$.metrics.valid_fraction') AS valid_fraction
 FROM processing_attempts
 WHERE status='succeeded' AND json_extract(receipt_json,'$.contract')='optical-product-v1';
+
+-- Extracts domain-level metrics alongside valid_fraction for all succeeded attempts.
 
 -- Add your own question, SQL and interpretation below.

@@ -1,0 +1,94 @@
+{
+  "contract": "optical-product-v1",
+  "request_id": "request-78c8a70c0589ec9802d778edbb1b71afaf392acaa189682b5cb924e599b6d6f1",
+  "attempt_id": "attempt-2e0d8bbc82684f5991023f3ba5558d6c",
+  "metrics": {
+    "aoi_pixels": 19897,
+    "grid_pixels": 20732,
+    "raw_valid_pixels": 19897,
+    "raw_valid_fraction": 1.0,
+    "clear_input_pixels": 19401,
+    "clear_input_fraction": 0.9750716188370107,
+    "scl_counts_in_aoi": {
+      "0": 0,
+      "1": 0,
+      "2": 17,
+      "3": 0,
+      "4": 13907,
+      "5": 5269,
+      "6": 225,
+      "7": 395,
+      "8": 84,
+      "9": 0,
+      "10": 0,
+      "11": 0
+    },
+    "cloud_screened": true,
+    "mask_policy": "scl",
+    "excluded_scl": [
+      0,
+      1,
+      2,
+      3,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "reflectance_resampling": "average; require >=0.999 valid source fraction",
+    "scl_resampling": "nearest",
+    "pixel_area_m2": 400.0,
+    "area_convention": "projected UTM grid area; pixel centers inside AOI",
+    "valid_pixels": 19401,
+    "valid_fraction": 0.9750716188370107,
+    "denominator_or_product_rejected_pixels": 0,
+    "minimum": -0.4530526101589203,
+    "maximum": 0.4808570444583893,
+    "mean": 0.1283755600452423,
+    "outside_nominal_range": 0,
+    "product_metrics": {
+      "observed_area_m2": 7760400.0,
+      "high_moisture_area_m2": 2630000.0,
+      "mean_ndmi": 0.12837556328473118
+    }
+  },
+  "grid": {
+    "crs": "EPSG:32634",
+    "transform": [
+      20,
+      0,
+      441260,
+      0,
+      -20,
+      5545080
+    ],
+    "shape": [
+      142,
+      146
+    ],
+    "aoi_bbox": [
+      20.18,
+      50.03,
+      20.22,
+      50.055
+    ]
+  },
+  "layers": {
+    "index": {
+      "filename": "index.tif",
+      "sha256": "5a876862b05c3b178330debe9ee5a827a368ec399ba3feffde2893336399d25a",
+      "size_bytes": 73828
+    },
+    "moisture_class": {
+      "filename": "moisture_class.tif",
+      "sha256": "ea88eecef8f52caa9f222f3d05b323e36bb726564e31ec7c7536e57a62a0771f",
+      "size_bytes": 7277
+    },
+    "valid_mask": {
+      "filename": "valid_mask.tif",
+      "sha256": "dc922a2b8325fd8e69481578c3416c516bf51d6692e14a85b147373cb1cd6f43",
+      "size_bytes": 2629
+    }
+  }
+}

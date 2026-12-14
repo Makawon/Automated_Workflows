@@ -1,14 +1,15 @@
 {
   "aois": {
     "my_aoi": [
-      19.91,
-      50.04,
-      19.94,
-      50.06
+      20.18,
+      50.03,
+      20.22,
+      50.055
     ]
   },
   "item_ids": [
-    "REPLACE_WITH_AN_ITEM_FROM_SEARCH"
+    "S2C_T34UDA_20250814T095058_L2A",
+    "S2A_T34UDA_20250813T094043_L2A"
   ],
   "bands": [
     "nir",
